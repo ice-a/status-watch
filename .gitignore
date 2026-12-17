@@ -1,0 +1,10 @@
+node_modules
+.nuxt
+.output
+.vercel
+.data
+.env
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+docs-page-desktop.png

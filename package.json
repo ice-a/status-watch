@@ -1,0 +1,23 @@
+{
+  "name": "status-watch",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "typecheck": "nuxt prepare && vue-tsc --noEmit -p .nuxt/tsconfig.json",
+    "preview": "nuxt preview",
+    "start": "node .output/server/index.mjs"
+  },
+  "dependencies": {
+    "lucide-vue-next": "^0.468.0",
+    "mongodb": "^6.20.0",
+    "nuxt": "^4.2.2",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^5.9.3",
+    "vue-tsc": "^3.4.2"
+  }
+}
