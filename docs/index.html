@@ -1,62 +1,134 @@
 <!doctype html>
-<html lang="zh-CN" data-type="software">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="page-type" content="software">
-  <meta name="site-kind" content="software">
-  <meta name="description" content="Status Watch 是轻量、自托管的站点监控工具。用 Nuxt 4、SQLite 和 Docker 检查站点状态，并通过 Webhook 接收故障与恢复通知。">
-  <meta name="theme-color" content="#f7f8f5">
+  <meta name="description" content="Status Watch 是基于 Nuxt 4 和 SQLite 的轻量站点监控面板，支持定时检查、状态记录和 Webhook 故障通知。">
+  <meta name="theme-color" content="#f5f5f7">
   <meta property="og:title" content="Status Watch — 让站点状态一目了然">
-  <meta property="og:description" content="轻量、自托管的站点监控。站点异常和恢复时，通过 Webhook 通知你。">
-  <meta property="og:image" content="https://ice-a.github.io/status-watch/assets/monitor-preview.svg">
+  <meta property="og:description" content="轻量、自托管的开源站点监控工具。站点异常和恢复时，通过 Webhook 通知你。">
   <title>Status Watch — 让站点状态一目了然</title>
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">跳到内容</a>
-  <header class="nav wrap">
-    <a class="brand" href="#top" aria-label="Status Watch 首页"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12h4l2.1-5.7L13 18l2.7-7 1.7 3H22"/></svg></span><span>Status Watch</span></a>
-    <nav aria-label="主导航"><a href="#features">功能</a><a href="#how-it-works">工作方式</a><a href="#deploy">部署</a></nav>
-    <a class="nav-cta" href="https://github.com/ice-a/status-watch" target="_blank" rel="noreferrer">查看 GitHub <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="主导航">
+      <a class="brand" href="#top" aria-label="Status Watch 首页">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 12h4l2.1-5.7L13 18l2.7-7 1.7 3H22"/></svg></span>
+        <span>Status Watch</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">功能</a>
+        <a href="#workflow">工作方式</a>
+        <a href="#deploy">部署</a>
+      </div>
+      <a class="nav-cta" href="https://github.com/ice-a/status-watch" target="_blank" rel="noreferrer">查看 GitHub</a>
+    </nav>
   </header>
 
   <main id="main">
-    <section class="hero wrap" id="top">
-      <div class="hero-copy">
-        <div class="kicker"><span class="live-dot"></span> 轻量 · 自托管 · 开源</div>
-        <h1>网站在线，<br><span>心里有数。</span></h1>
-        <p class="hero-lede">自动检查你关心的网站。出现故障或恢复时，把消息送到你的 Webhook。</p>
-        <div class="hero-actions"><a class="button button-dark" href="https://github.com/ice-a/status-watch" target="_blank" rel="noreferrer">浏览源代码 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a><a class="button button-quiet" href="#features">了解功能 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4"/></svg></a></div>
-        <div class="hero-proof"><span class="proof-icon">N</span><span>Nuxt 4</span><i></i><span class="proof-icon db">S</span><span>SQLite</span><i></i><span>Docker 部署</span></div>
+    <section class="hero" id="top">
+      <div class="container">
+        <p class="eyebrow">Nuxt 4 · SQLite · Docker</p>
+        <h1>让站点状态<span>一目了然</span>。</h1>
+        <p class="lede">自动检查你关心的网站。出现故障或恢复时，把消息准确送达你的 Webhook，不再反复刷新标签页。</p>
+        <div class="hero-actions">
+          <a class="button primary" href="https://github.com/ice-a/status-watch" target="_blank" rel="noreferrer">浏览源代码</a>
+          <a class="button secondary" href="#workflow">了解工作方式</a>
+        </div>
       </div>
-      <div class="hero-visual"><img src="./assets/monitor-preview.svg" alt="Status Watch 管理面板界面示意图，展示站点状态、响应趋势和最近检查" width="1120" height="760"><div class="visual-note"><span class="live-dot"></span>站点状态，集中查看</div></div>
-      <div class="hero-index" aria-hidden="true">STATUS MONITORING / 01</div>
-    </section>
-
-    <section class="intro wrap" id="features">
-      <div class="section-eyebrow">看见变化，及时响应 <span></span></div>
-      <div class="intro-grid"><h2>少盯一个标签页，<br>多一份运行把握。</h2><p>Status Watch 把站点检查、状态记录和通知放在同一个小应用里。添加网址，设定检查规则；剩下的交给定时任务。</p></div>
-      <div class="feature-grid">
-        <article class="feature-card feature-wide"><div class="feature-top"><span class="feature-number">01</span><span class="feature-symbol pulse-symbol"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 21h8l4-11 7 21 5-14 3 5h5"/></svg></span></div><h3>检查你定义的“正常”</h3><p>按期请求网站，匹配期望的 HTTP 状态码，也可检查页面中是否包含指定关键词。</p><div class="rule-demo"><span>GET</span><i></i><span>HTTP 200</span><i></i><span class="rule-good">关键词匹配</span><b>UP</b></div></article>
-        <article class="feature-card"><div class="feature-top"><span class="feature-number">02</span><span class="feature-symbol"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 27h16m-14 0v-8a6 6 0 0 1 12 0v8m-10 4a2 2 0 0 0 4 0"/></svg></span></div><h3>故障与恢复，都有消息</h3><p>状态变化时通过 Webhook 推送。异常通知和恢复通知可以分别开关。</p><div class="mini-notice"><span class="mini-check">✓</span><span>服务已恢复正常</span><span>刚刚</span></div></article>
-        <article class="feature-card"><div class="feature-top"><span class="feature-number">03</span><span class="feature-symbol"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="11" rx="10" ry="4"/><path d="M10 11v17c0 2.2 4.5 4 10 4s10-1.8 10-4V11M10 19c0 2.2 4.5 4 10 4s10-1.8 10-4"/></svg></span></div><h3>历史记录留在自己手里</h3><p>SQLite 文件保存监控项、检查结果和事件；过期历史会自动清理。</p><div class="retention"><span>检查历史</span><b>30 天</b><span>事件记录</span><b>90 天</b></div></article>
-        <article class="feature-card feature-wide feature-tint"><div class="feature-top"><span class="feature-number">04</span><span class="feature-symbol"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 31V10h22v21H9Zm0-15h22m-15 0v15m8-15v15"/></svg></span></div><h3>一个 Nuxt 应用，前后端一起运行</h3><p>管理面板、Nitro API 和定时检查入口共用一个项目。无需单独维护一套前端服务。</p><div class="stack-line"><span>Nuxt 页面</span><i></i><span>Nitro API</span><i></i><span>SQLite</span></div></article>
+      <div class="container">
+        <div class="dashboard" aria-hidden="true">
+          <div class="dashboard-header">
+            <strong>监控总览</strong>
+            <span>最近 24 小时</span>
+          </div>
+          <div class="metric-grid">
+            <div class="metric"><small>在线站点</small><strong>12</strong></div>
+            <div class="metric"><small>平均延迟</small><strong>184ms</strong></div>
+            <div class="metric"><small>当前事件</small><strong>0</strong></div>
+          </div>
+          <div class="monitor-list">
+            <div class="monitor"><span class="status up"></span><span>官网首页</span><em>HTTP 200</em><small>142ms</small></div>
+            <div class="monitor"><span class="status up"></span><span>支付网关</span><em>关键词匹配</em><small>277ms</small></div>
+            <div class="monitor"><span class="status down"></span><span>下载镜像</span><em>请求超时</em><small>—</small></div>
+          </div>
+          <div class="pulse">
+            <svg viewBox="0 0 620 140" preserveAspectRatio="none"><path d="M0 96H80l18-26 20 46 22-68 20 64 18-34 20 12 20-10 26 18 24-42 22 58 20-38 18 16 22-8 24 20 20-24 18 10 26-12 24 18 20-30 22 34 20-14 22 8 24-16 22 20 20-8 22 6 24-10 22 12 20-6 20 4H620"/></svg>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="workflow wrap" id="how-it-works">
-      <div class="workflow-head"><div><div class="section-eyebrow">工作方式 <span></span></div><h2>从一次检查，<br>到一条及时的消息。</h2></div><p>服务端进程定时扫描到期站点。应用检查站点并写入 SQLite；当状态改变时，再向已配置的 Webhook 发出通知。</p></div>
-      <img class="architecture" src="./assets/architecture.svg" alt="工作流程图：监控站点请求进入 Nuxt 应用，由进程内定时调度并将数据存到 SQLite，状态变化后发送 Webhook" width="1000" height="340" loading="lazy">
-      <div class="workflow-foot"><span><b>01</b> 添加网站和检查条件</span><span><b>02</b> 定时检查并保存状态</span><span><b>03</b> 故障或恢复时推送</span></div>
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-heading">
+          <h2>安静地工作，及时地提醒。</h2>
+          <p>把检查、记录和通知放在同一个轻量应用里。添加网址、设置规则，剩下的交给定时任务。</p>
+        </div>
+        <div class="feature-grid">
+          <article class="card">
+            <h3>按你的规则检查</h3>
+            <p>支持期望的 HTTP 状态码、请求超时，以及可选的响应关键词匹配。</p>
+          </article>
+          <article class="card">
+            <h3>故障与恢复通知</h3>
+            <p>状态发生变化时推送 Webhook。异常和恢复通知可以分别开启。</p>
+          </article>
+          <article class="card">
+            <h3>本地 SQLite 存储</h3>
+            <p>监控项、检查历史、事件和设置保存在单个 SQLite 文件中，便于备份。</p>
+          </article>
+          <article class="card">
+            <h3>自动定时清理</h3>
+            <p>检查历史保留 30 天，状态事件保留 90 天，避免数据无限增长。</p>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <section class="deploy wrap" id="deploy">
-      <div class="deploy-inner"><div><div class="section-eyebrow section-light">自己部署，自己掌控 <span></span></div><h2>你的站点，<br>你的监控台。</h2><p>使用 Docker Compose 启动 Nuxt 应用和本地 SQLite。配置管理口令和 Webhook，就可以开始添加监控站点。</p><a class="button button-paper" href="https://github.com/ice-a/status-watch#readme" target="_blank" rel="noreferrer">打开部署说明 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a></div><div class="deploy-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="deploy-core"><svg viewBox="0 0 56 56"><path d="M6 28h10l5-14 9 29 7-20 4 8h9"/></svg></div><span class="orbit-node node-db">S</span><span class="orbit-node node-hook">↗</span><span class="orbit-node node-nuxt">N</span><span class="deploy-label">SELF HOSTED / YOUR RULES</span></div></div>
+    <section class="section muted" id="workflow">
+      <div class="container">
+        <div class="section-heading">
+          <h2>三步开始，持续运行。</h2>
+          <p>服务端进程每 5 秒扫描一次到期的监控项，并只在状态真正变化时创建事件。</p>
+        </div>
+        <ol class="workflow">
+          <li><strong>添加站点</strong><span>填入 URL、检查间隔、期望状态码和可选关键词。</span></li>
+          <li><strong>自动检查</strong><span>后台按计划发起请求，记录延迟、结果和错误。</span></li>
+          <li><strong>收到通知</strong><span>状态变化时触发 Webhook，帮助你第一时间处理。</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="deploy">
+      <div class="container">
+        <div class="section-heading">
+          <h2>部署简单，数据可控。</h2>
+          <p>需要 Node.js 24 或更高版本。也可以使用 Docker Compose，让 SQLite 数据保留在命名卷中。</p>
+        </div>
+        <div class="terminal">
+          <div class="terminal-title"><i></i><i></i><i></i><span>Terminal</span></div>
+          <pre><code>git clone https://github.com/ice-a/status-watch.git
+cd status-watch
+cp .env.example .env
+# 设置一个足够强的 NUXT_ADMIN_TOKEN
+npm ci
+npm run build
+npm run start</code></pre>
+        </div>
+        <p class="deploy-note">面板默认运行在 <code>http://localhost:3000</code>，数据库默认保存于 <code>.data/status-watch.sqlite</code>。公开访问时请配置 HTTPS，并使用强管理口令。</p>
+      </div>
     </section>
   </main>
 
-  <footer class="footer wrap"><a class="brand" href="#top"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12h4l2.1-5.7L13 18l2.7-7 1.7 3H22"/></svg></span><span>Status Watch</span></a><span>轻量的站点监控，安静地守在一旁。</span><a href="https://github.com/ice-a/status-watch" target="_blank" rel="noreferrer">GitHub <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a></footer>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Status Watch</span>
+      <a href="https://github.com/ice-a/status-watch" target="_blank" rel="noreferrer">GitHub</a>
+    </div>
+  </footer>
 </body>
 </html>
