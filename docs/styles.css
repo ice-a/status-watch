@@ -66,6 +66,7 @@ a { color: inherit; text-decoration: none; }
 .nav-links { display: flex; gap: 28px; font-size: 14px; color: rgba(29, 29, 31, .8); }
 .nav-links a:hover, .nav-cta:hover { opacity: .65; }
 .nav-cta { color: var(--blue); font-size: 14px; font-weight: 500; }
+.nav-actions { display: flex; align-items: center; gap: 16px; }
 
 .hero { padding: 104px 0 90px; text-align: center; }
 .eyebrow { margin: 0 0 16px; color: var(--secondary); font-size: 14px; }
@@ -168,6 +169,7 @@ a { color: inherit; text-decoration: none; }
 .terminal pre { margin: 0; padding: 28px; overflow-x: auto; font: 14px/1.7 "SF Mono", ui-monospace, Consolas, monospace; }
 .deploy-note { max-width: 760px; margin: 24px 0 0; color: var(--secondary); font-size: 15px; }
 .deploy-note code { padding: 2px 6px; border-radius: 6px; background: rgba(0, 0, 0, .06); font-size: .92em; }
+.deploy-actions { justify-content: flex-start; margin-top: 24px; }
 
 .site-footer { padding: 36px 0; border-top: 1px solid var(--hairline); background: #fff; color: var(--secondary); font-size: 14px; }
 .footer-inner { display: flex; justify-content: space-between; }
@@ -176,6 +178,9 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 760px) {
   .container, .site-nav { width: calc(100% - 36px); }
   .nav-links { display: none; }
+  .nav-actions { gap: 12px; }
+  .nav-actions .nav-cta { font-size: 12px; }
+  .nav-actions .nav-cta:first-child { display: none; }
   .hero { padding: 78px 0 66px; }
   .hero-actions { flex-wrap: wrap; }
   .dashboard { padding: 20px; }

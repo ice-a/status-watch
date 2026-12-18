@@ -24,7 +24,11 @@
         <a href="#workflow">工作方式</a>
         <a href="#deploy">部署</a>
       </div>
-      <a class="nav-cta" href="https://github.com/ice-a/status-watch" target="_blank" rel="noreferrer">查看 GitHub</a>
+      <div class="nav-actions">
+        <a class="nav-cta" href="./docker-deploy.md">Docker 部署</a>
+        <a class="nav-cta" href="./1panel-deploy.md">1Panel 部署</a>
+        <a class="nav-cta" href="https://github.com/ice-a/status-watch" target="_blank" rel="noreferrer">查看 GitHub</a>
+      </div>
     </nav>
   </header>
 
@@ -78,12 +82,20 @@
             <p>状态发生变化时推送 Webhook。异常和恢复通知可以分别开启。</p>
           </article>
           <article class="card">
+            <h3>随时调整监控规则</h3>
+            <p>可以编辑站点地址、检查间隔、超时、期望状态码和响应关键词，也能暂停后再恢复监控。</p>
+          </article>
+          <article class="card">
             <h3>本地 SQLite 存储</h3>
             <p>监控项、检查历史、事件和设置保存在单个 SQLite 文件中，便于备份。</p>
           </article>
           <article class="card">
             <h3>自动定时清理</h3>
             <p>检查历史保留 30 天，状态事件保留 90 天，避免数据无限增长。</p>
+          </article>
+          <article class="card">
+            <h3>部署健康检查</h3>
+            <p>提供公开的 <code>/api/health</code> 接口，可用于 Docker、1Panel 和外部探活服务。</p>
           </article>
         </div>
       </div>
@@ -120,6 +132,10 @@ npm run build
 npm run start</code></pre>
         </div>
         <p class="deploy-note">面板默认运行在 <code>http://localhost:3000</code>，数据库默认保存于 <code>.data/status-watch.sqlite</code>。公开访问时请配置 HTTPS，并使用强管理口令。</p>
+        <div class="hero-actions deploy-actions">
+          <a class="button primary" href="./docker-deploy.md">Docker 服务器部署</a>
+          <a class="button secondary" href="./1panel-deploy.md">1Panel 部署指南</a>
+        </div>
       </div>
     </section>
   </main>
