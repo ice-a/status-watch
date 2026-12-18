@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { z } from 'zod'
-import { db } from '../../utils/db'
+import { addMonitor } from '../../utils/db'
 import { requireAdmin } from '../../utils/auth'
 
 const schema = z.object({
@@ -18,7 +18,6 @@ export default defineEventHandler(async (event) => {
   if (!input.success) throw createError({ statusCode: 400, statusMessage: input.error.issues[0]?.message || '表单无效' })
   const value = input.data
   const id = randomUUID()
-  const database = await db()
-  await database.collection('monitors').insertOne({ id, name: value.name, url: value.url, interval_seconds: value.interval_seconds, timeout_seconds: value.timeout_seconds, expected_status: value.expected_status, keyword: value.keyword || null, enabled: 1, status: 'pending', last_status_code: null, last_latency_ms: null, last_checked_at: null, last_error: null, created_at: new Date() })
+  addMonitor({ id, ...value, keyword: value.keyword || null })
   return { id }
 })

@@ -1,0 +1,15 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NUXT_ADMIN_TOKEN: ${NUXT_ADMIN_TOKEN:?Set NUXT_ADMIN_TOKEN in .env}
+      NUXT_DATABASE_PATH: /app/.data/status-watch.sqlite
+      NITRO_HOST: 0.0.0.0
+    volumes:
+      - status_watch_data:/app/.data
+
+volumes:
+  status_watch_data:

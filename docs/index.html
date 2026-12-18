@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="page-type" content="software">
   <meta name="site-kind" content="software">
-  <meta name="description" content="Status Watch 是轻量、自托管的站点监控工具。用 Nuxt 4、Vercel 和 MongoDB Atlas 检查站点状态，并通过 Webhook 接收故障与恢复通知。">
+  <meta name="description" content="Status Watch 是轻量、自托管的站点监控工具。用 Nuxt 4、SQLite 和 Docker 检查站点状态，并通过 Webhook 接收故障与恢复通知。">
   <meta name="theme-color" content="#f7f8f5">
   <meta property="og:title" content="Status Watch — 让站点状态一目了然">
   <meta property="og:description" content="轻量、自托管的站点监控。站点异常和恢复时，通过 Webhook 通知你。">
@@ -29,7 +29,7 @@
         <h1>网站在线，<br><span>心里有数。</span></h1>
         <p class="hero-lede">自动检查你关心的网站。出现故障或恢复时，把消息送到你的 Webhook。</p>
         <div class="hero-actions"><a class="button button-dark" href="https://github.com/ice-a/status-watch" target="_blank" rel="noreferrer">浏览源代码 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a><a class="button button-quiet" href="#features">了解功能 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4"/></svg></a></div>
-        <div class="hero-proof"><span class="proof-icon">N</span><span>Nuxt 4</span><i></i><span class="proof-icon mongo">M</span><span>MongoDB Atlas</span><i></i><span>部署到 Vercel</span></div>
+        <div class="hero-proof"><span class="proof-icon">N</span><span>Nuxt 4</span><i></i><span class="proof-icon db">S</span><span>SQLite</span><i></i><span>Docker 部署</span></div>
       </div>
       <div class="hero-visual"><img src="./assets/monitor-preview.svg" alt="Status Watch 管理面板界面示意图，展示站点状态、响应趋势和最近检查" width="1120" height="760"><div class="visual-note"><span class="live-dot"></span>站点状态，集中查看</div></div>
       <div class="hero-index" aria-hidden="true">STATUS MONITORING / 01</div>
@@ -41,19 +41,19 @@
       <div class="feature-grid">
         <article class="feature-card feature-wide"><div class="feature-top"><span class="feature-number">01</span><span class="feature-symbol pulse-symbol"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 21h8l4-11 7 21 5-14 3 5h5"/></svg></span></div><h3>检查你定义的“正常”</h3><p>按期请求网站，匹配期望的 HTTP 状态码，也可检查页面中是否包含指定关键词。</p><div class="rule-demo"><span>GET</span><i></i><span>HTTP 200</span><i></i><span class="rule-good">关键词匹配</span><b>UP</b></div></article>
         <article class="feature-card"><div class="feature-top"><span class="feature-number">02</span><span class="feature-symbol"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 27h16m-14 0v-8a6 6 0 0 1 12 0v8m-10 4a2 2 0 0 0 4 0"/></svg></span></div><h3>故障与恢复，都有消息</h3><p>状态变化时通过 Webhook 推送。异常通知和恢复通知可以分别开关。</p><div class="mini-notice"><span class="mini-check">✓</span><span>服务已恢复正常</span><span>刚刚</span></div></article>
-        <article class="feature-card"><div class="feature-top"><span class="feature-number">03</span><span class="feature-symbol"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="11" rx="10" ry="4"/><path d="M10 11v17c0 2.2 4.5 4 10 4s10-1.8 10-4V11M10 19c0 2.2 4.5 4 10 4s10-1.8 10-4"/></svg></span></div><h3>历史记录留在自己手里</h3><p>MongoDB Atlas 保存监控项、检查结果和事件；过期历史会自动清理。</p><div class="retention"><span>检查历史</span><b>30 天</b><span>事件记录</span><b>90 天</b></div></article>
-        <article class="feature-card feature-wide feature-tint"><div class="feature-top"><span class="feature-number">04</span><span class="feature-symbol"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 31V10h22v21H9Zm0-15h22m-15 0v15m8-15v15"/></svg></span></div><h3>一个 Nuxt 应用，前后端一起运行</h3><p>管理面板、Nitro API 和定时检查入口共用一个项目。无需单独维护一套前端服务。</p><div class="stack-line"><span>Nuxt 页面</span><i></i><span>Nitro API</span><i></i><span>MongoDB</span></div></article>
+        <article class="feature-card"><div class="feature-top"><span class="feature-number">03</span><span class="feature-symbol"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="11" rx="10" ry="4"/><path d="M10 11v17c0 2.2 4.5 4 10 4s10-1.8 10-4V11M10 19c0 2.2 4.5 4 10 4s10-1.8 10-4"/></svg></span></div><h3>历史记录留在自己手里</h3><p>SQLite 文件保存监控项、检查结果和事件；过期历史会自动清理。</p><div class="retention"><span>检查历史</span><b>30 天</b><span>事件记录</span><b>90 天</b></div></article>
+        <article class="feature-card feature-wide feature-tint"><div class="feature-top"><span class="feature-number">04</span><span class="feature-symbol"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 31V10h22v21H9Zm0-15h22m-15 0v15m8-15v15"/></svg></span></div><h3>一个 Nuxt 应用，前后端一起运行</h3><p>管理面板、Nitro API 和定时检查入口共用一个项目。无需单独维护一套前端服务。</p><div class="stack-line"><span>Nuxt 页面</span><i></i><span>Nitro API</span><i></i><span>SQLite</span></div></article>
       </div>
     </section>
 
     <section class="workflow wrap" id="how-it-works">
-      <div class="workflow-head"><div><div class="section-eyebrow">工作方式 <span></span></div><h2>从一次检查，<br>到一条及时的消息。</h2></div><p>任务由 Vercel Schedules 调用服务端入口。应用检查到期站点，保存结果；当状态改变时，再向已配置的 Webhook 发出通知。</p></div>
-      <img class="architecture" src="./assets/architecture.svg" alt="工作流程图：监控站点请求进入 Nuxt 应用，由 Vercel 定时调度并将数据存到 MongoDB，状态变化后发送 Webhook" width="1000" height="340" loading="lazy">
+      <div class="workflow-head"><div><div class="section-eyebrow">工作方式 <span></span></div><h2>从一次检查，<br>到一条及时的消息。</h2></div><p>服务端进程定时扫描到期站点。应用检查站点并写入 SQLite；当状态改变时，再向已配置的 Webhook 发出通知。</p></div>
+      <img class="architecture" src="./assets/architecture.svg" alt="工作流程图：监控站点请求进入 Nuxt 应用，由进程内定时调度并将数据存到 SQLite，状态变化后发送 Webhook" width="1000" height="340" loading="lazy">
       <div class="workflow-foot"><span><b>01</b> 添加网站和检查条件</span><span><b>02</b> 定时检查并保存状态</span><span><b>03</b> 故障或恢复时推送</span></div>
     </section>
 
     <section class="deploy wrap" id="deploy">
-      <div class="deploy-inner"><div><div class="section-eyebrow section-light">自己部署，自己掌控 <span></span></div><h2>你的站点，<br>你的监控台。</h2><p>连接 MongoDB Atlas，在 Vercel 部署 Nuxt 应用。配置管理口令和 Webhook，就可以开始添加监控站点。</p><a class="button button-paper" href="https://github.com/ice-a/status-watch#readme" target="_blank" rel="noreferrer">打开部署说明 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a></div><div class="deploy-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="deploy-core"><svg viewBox="0 0 56 56"><path d="M6 28h10l5-14 9 29 7-20 4 8h9"/></svg></div><span class="orbit-node node-mongo">M</span><span class="orbit-node node-hook">↗</span><span class="orbit-node node-nuxt">N</span><span class="deploy-label">SELF HOSTED / YOUR RULES</span></div></div>
+      <div class="deploy-inner"><div><div class="section-eyebrow section-light">自己部署，自己掌控 <span></span></div><h2>你的站点，<br>你的监控台。</h2><p>使用 Docker Compose 启动 Nuxt 应用和本地 SQLite。配置管理口令和 Webhook，就可以开始添加监控站点。</p><a class="button button-paper" href="https://github.com/ice-a/status-watch#readme" target="_blank" rel="noreferrer">打开部署说明 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a></div><div class="deploy-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="deploy-core"><svg viewBox="0 0 56 56"><path d="M6 28h10l5-14 9 29 7-20 4 8h9"/></svg></div><span class="orbit-node node-db">S</span><span class="orbit-node node-hook">↗</span><span class="orbit-node node-nuxt">N</span><span class="deploy-label">SELF HOSTED / YOUR RULES</span></div></div>
     </section>
   </main>
 

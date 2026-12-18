@@ -4,9 +4,7 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
   runtimeConfig: {
     adminToken: '',
-    mongoUri: '',
-    databaseName: 'status_watch',
-    cronSecret: '',
+    databasePath: '.data/status-watch.sqlite',
     public: { appName: 'Status Watch' },
   },
   nitro: {
